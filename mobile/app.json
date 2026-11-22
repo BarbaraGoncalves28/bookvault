@@ -5,9 +5,9 @@
     "owner": "barbaragoncalves",
     "extra": {
       "eas": {
-         "projectId": "856114b3-e94f-4a16-927d-f364522a8cdd"
-     }
-   },
+        "projectId": "856114b3-e94f-4a16-927d-f364522a8cdd"
+      }
+    },
     "scheme": "bookvault",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -17,13 +17,13 @@
       "supportsTablet": true
     },
     "android": {
-    "package": "com.barbaragoncalves.bookvault",
-    "predictiveBackGestureEnabled": false,
-    "adaptiveIcon": {
-    "foregroundImage": "./assets/icon-foreground.png",
-    "backgroundColor": "#0D0D14"
-  }
-},
+      "package": "com.barbaragoncalves.bookvault",
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon-foreground.png",
+        "backgroundColor": "#8A00C2"
+      }
+    },
     "web": {
       "bundler": "metro",
       "favicon": "./assets/favicon.png"
@@ -31,7 +31,23 @@
     "plugins": [
       "expo-router",
       "expo-secure-store",
-      "expo-status-bar"
+      "expo-status-bar",
+      [
+        "expo-navigation-bar",
+        {
+          "hidden": true,
+          "enforceContrast": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/icon-foreground.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#8A00C2"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

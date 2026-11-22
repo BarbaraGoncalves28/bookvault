@@ -4,7 +4,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { useState } from 'react';
-
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Sidebar } from '../../components/layout/sidebar';
 import { BottomNavigation } from '../../components/layout/bottom-navigation';
 import { useAuth } from '../../hooks/use-auth';
@@ -32,24 +32,23 @@ export default function PrivateLayout() {
    */
 
   if (isMobile) {
-    return (
-      <View className="flex-1 bg-[#FAF9FC]">
-        {/* CONTEÚDO */}
-
-        <View className="min-w-0 flex-1 overflow-hidden">
-          <Stack
-            screenOptions={{
-              headerShown: false,
-            }}
-          />
-        </View>
-
-        {/* NAVEGAÇÃO MOBILE */}
-
-        <BottomNavigation />
+  return (
+    <SafeAreaView
+      edges={['top', 'left', 'right']}
+      className="flex-1 bg-[#FAF9FC]"
+    >
+      <View className="min-w-0 flex-1 overflow-hidden">
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        />
       </View>
-    );
-  }
+
+      <BottomNavigation />
+    </SafeAreaView>
+  );
+}
 
   /*
    * =========================================================
